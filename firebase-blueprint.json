@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile including email PII (owner-only).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "discriminator": { "type": "string" },
+        "bio": { "type": "string" },
+        "pronouns": { "type": "string" },
+        "customStatus": { "type": "string" },
+        "customStatusEmoji": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "idle", "dnd", "invisible"] },
+        "avatarUrl": { "type": "string" },
+        "bannerColor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "handle", "status", "createdAt", "updatedAt"]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Public non-PII user card for discovery, friends, and member profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "discriminator": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "bio": { "type": "string" },
+        "pronouns": { "type": "string" },
+        "customStatus": { "type": "string" },
+        "customStatusEmoji": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "idle", "dnd", "invisible"] },
+        "avatarUrl": { "type": "string" },
+        "bannerColor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "friendCode", "status", "createdAt", "updatedAt"]
+    },
+    "FriendRelation": {
+      "title": "FriendRelation",
+      "description": "Friendship or pending/blocked relation scoped under a user.",
+      "type": "object",
+      "properties": {
+        "friendId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_in", "pending_out", "accepted", "blocked"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendId", "displayName", "handle", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Inbox notification for mentions, replies, DMs, and friend requests.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["mention", "reply", "dm", "friend_request", "system"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "serverId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "senderId", "senderName", "read", "createdAt"]
+    },
+    "Server": {
+      "title": "Server",
+      "description": "Community guild containing channels, roles, members, and voice states.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconPreset": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "bannerColor": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "discoverable": { "type": "boolean" },
+        "region": { "type": "string" },
+        "verificationLevel": { "type": "string" },
+        "channelIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "inviteCode", "memberUids", "discoverable", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Shareable invite code lookup document for joining servers.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "serverName": { "type": "string" },
+        "iconPreset": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "serverName", "ownerId", "createdAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Text, voice, announcement, or forum channel inside a server.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "name": { "type": "string" },
+        "topic": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "voice", "announcement", "forum"] },
+        "position": { "type": "integer" },
+        "slowmodeSeconds": { "type": "integer" },
+        "nsfw": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "name", "category", "type", "position", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message in a server channel or thread.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "authorRoleColor": { "type": "string" },
+        "authorRoleName": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["default", "reply", "poll", "system", "attachment"] },
+        "replyToId": { "type": "string" },
+        "replyToAuthor": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "threadId": { "type": "string" },
+        "threadCount": { "type": "integer" },
+        "attachmentName": { "type": "string" },
+        "attachmentType": { "type": "string" },
+        "attachmentSize": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollVotes": { "type": "object" },
+        "reactions": { "type": "object" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "channelId", "authorId", "authorName", "content", "type", "pinned", "edited", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ServerMember": {
+      "title": "ServerMember",
+      "description": "Member entry with assigned role and nickname inside a server.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "customStatus": { "type": "string" },
+        "roleName": { "type": "string" },
+        "roleColor": { "type": "string" },
+        "roleLevel": { "type": "integer" },
+        "nickname": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "userId", "displayName", "handle", "roleName", "roleColor", "roleLevel", "memberUids", "joinedAt", "updatedAt"]
+    },
+    "ServerRole": {
+      "title": "ServerRole",
+      "description": "Custom server role with color and permissions.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "name": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "level": { "type": "integer" },
+        "canManageChannels": { "type": "boolean" },
+        "canManageMessages": { "type": "boolean" },
+        "canKickMembers": { "type": "boolean" },
+        "canMentionEveryone": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "name", "colorHex", "level", "memberUids", "createdAt"]
+    },
+    "VoiceState": {
+      "title": "VoiceState",
+      "description": "Live voice channel participant state.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "muted": { "type": "boolean" },
+        "deafened": { "type": "boolean" },
+        "speaking": { "type": "boolean" },
+        "videoOn": { "type": "boolean" },
+        "screenSharing": { "type": "boolean" },
+        "soundEmoji": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "channelId", "userId", "displayName", "muted", "deafened", "speaking", "memberUids", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Server moderation and configuration audit log entry.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "actorId", "actorName", "action", "target", "memberUids", "createdAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "1:1 or group direct message conversation thread.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "groupChat": { "type": "boolean" },
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderName": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupChat", "participantUids", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Message inside a direct message thread.",
+      "type": "object",
+      "properties": {
+        "dmId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["default", "reply", "poll", "system", "attachment"] },
+        "replyToId": { "type": "string" },
+        "replyToAuthor": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "edited": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "reactions": { "type": "object" },
+        "attachmentName": { "type": "string" },
+        "attachmentType": { "type": "string" },
+        "attachmentSize": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollVotes": { "type": "object" },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dmId", "authorId", "authorName", "content", "type", "edited", "pinned", "participantUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only user profile with email PII."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Public non-PII user directory cards for friends and profiles."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendRelation" },
+      "description": "User-scoped friends list and pending requests."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications inbox."
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/Server" },
+      "description": "Community servers."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Invite code lookup documents."
+    },
+    "/servers/{serverId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Channels within a server."
+    },
+    "/servers/{serverId}/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages and thread replies within a channel."
+    },
+    "/servers/{serverId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ServerMember" },
+      "description": "Server members with roles and nicknames."
+    },
+    "/servers/{serverId}/roles/{roleId}": {
+      "schema": { "$ref": "#/entities/ServerRole" },
+      "description": "Custom roles within a server."
+    },
+    "/servers/{serverId}/voiceState/{userId}": {
+      "schema": { "$ref": "#/entities/VoiceState" },
+      "description": "Live connected participants in server voice channels."
+    },
+    "/servers/{serverId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Server audit logs."
+    },
+    "/directMessages/{dmId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct message conversations."
+    },
+    "/directMessages/{dmId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Messages in direct message conversations."
+    }
+  }
+}

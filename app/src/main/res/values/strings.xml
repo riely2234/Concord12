@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Concord</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_headline">Your place to talk &amp; hang out</string>
+    <string name="auth_subtitle">Servers, text &amp; voice channels, threads, direct messages, reactions, roles, and real-time community chat.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_you">You</string>
+    <string name="direct_messages">Messages</string>
+    <string name="friends">Friends</string>
+    <string name="add_server">Add a Server</string>
+    <string name="discover_servers">Discover</string>
+    <string name="message_placeholder">Message %1$s</string>
+    <string name="search_placeholder">Search</string>
+</resources>

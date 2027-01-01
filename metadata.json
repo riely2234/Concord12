@@ -1,0 +1,6 @@
+{
+  "name": "Concord",
+  "description": "Community chat app with servers, text and voice channels, threads, direct messages, friends, reactions, roles, and real-time messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
